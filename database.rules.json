@@ -1,0 +1,12 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "content": {
+      ".read": true,
+      "$item": {
+        ".write": "auth != null && auth.uid === 'COLE_AQUI_O_UID_ADMIN'"
+      }
+    }
+  }
+}

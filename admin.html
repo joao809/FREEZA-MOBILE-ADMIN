@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080b12"><title>Painel administrativo — FREEZA MOBILE</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head>
+<body class="admin-body">
+<header class="admin-top"><a class="brand" href="index.html"><span class="brand-mark">F</span><span>FREEZA<span class="brand-light"> MOBILE</span></span></a><span class="admin-tag">ADMIN CONSOLE</span><a class="back-link" href="index.html">← Ver site</a></header>
+<main class="admin-shell">
+  <section id="login-panel" class="login-panel"><div class="eyebrow">ÁREA RESTRITA</div><h1>Painel de<br><span>controle.</span></h1><p>Entre com a conta administrativa autorizada para gerenciar os conteúdos do site.</p><form id="login-form"><label>E-MAIL ADMINISTRATIVO<input id="email" type="email" autocomplete="username" required placeholder="seu@email.com"></label><label>SENHA<input id="password" type="password" autocomplete="current-password" required placeholder="Sua senha"></label><button class="button primary full" type="submit">Entrar no painel ↗</button><div id="login-error" class="form-message"></div></form></section>
+  <section id="dashboard" class="dashboard hidden">
+    <div class="dashboard-heading"><div><div class="eyebrow">GESTÃO DA PLATAFORMA</div><h1>Painel <span>administrativo.</span></h1><p>Publique, organize e atualize os conteúdos do FREEZA MOBILE.</p></div><button id="logout" class="button ghost">Sair da conta</button></div>
+    <div class="stats-row"><div class="stat"><small>CONTEÚDOS CADASTRADOS</small><strong id="stat-total">0</strong></div><div class="stat"><small>PUBLICADOS</small><strong id="stat-live">0</strong></div><div class="stat"><small>CURSO VIP</small><strong id="stat-course">0</strong></div></div>
+    <div class="admin-columns"><section class="panel form-panel"><div class="panel-title"><div><div class="eyebrow">EDITOR DE CONTEÚDO</div><h2 id="form-heading">Nova publicação</h2></div><span class="panel-icon">＋</span></div>
+      <form id="content-form">
+        <input id="item-id" type="hidden">
+        <label>TIPO DE CONTEÚDO<select id="type" required><option value="Videoaula">Videoaula</option><option value="Notícia">Notícia</option><option value="Aplicativo">Aplicativo</option><option value="Ferramenta">Ferramenta</option><option value="Jogo">Jogo</option><option value="Aviso">Aviso / Alerta</option><option value="Link">Link</option><option value="Postagem">Postagem</option></select></label>
+        <label>TÍTULO<input id="title" required maxlength="120" placeholder="Digite o título"></label>
+        <label>DESCRIÇÃO / O QUE SERÁ ENSINADO<textarea id="description" rows="4" maxlength="1200" placeholder="Explique o conteúdo de forma clara…"></textarea></label>
+        <div class="two-fields"><label>PARTE / CATEGORIA<input id="category" placeholder="Ex.: PARTE 1"></label><label>ORDEM<input id="order" type="number" value="1" min="0"></label></div>
+        <label>IMAGEM DE CAPA / MINIATURA<input id="image-file" type="file" accept="image/*"><small class="field-hint">A imagem aparece ao lado da aula ou no cartão da publicação.</small></label>
+        <label>VÍDEO / ARQUIVO (OPCIONAL)<input id="media-file" type="file" accept="video/*,.pdf,.zip,.apk,.txt"><small class="field-hint">Os arquivos serão enviados ao ImageKit; o link ficará salvo no Firebase.</small></label>
+        <label>LINK EXTERNO (OPCIONAL)<input id="link-url" type="url" placeholder="https://…"></label>
+        <label class="check-row"><input id="published" type="checkbox" checked><span>Publicar imediatamente no site</span></label>
+        <div id="upload-box" class="upload-box hidden"><div class="upload-info"><span id="upload-name">Enviando arquivo…</span><b id="upload-percent">0%</b></div><div class="progress-track"><div id="upload-progress" class="progress-fill"></div></div></div>
+        <div class="form-actions"><button class="button primary" id="save-button" type="submit">Salvar publicação ↗</button><button class="button ghost" id="reset-form" type="button">Limpar</button></div><div id="save-message" class="form-message"></div>
+      </form>
+    </section>
+    <section class="panel list-panel"><div class="panel-title"><div><div class="eyebrow">BIBLIOTECA DO SITE</div><h2>Publicações</h2></div><span class="live-badge">● TEMPO REAL</span></div><div class="table-wrap"><table><thead><tr><th>CONTEÚDO</th><th>TIPO</th><th>STATUS</th><th>AÇÕES</th></tr></thead><tbody id="admin-list"><tr><td colspan="4">Carregando…</td></tr></tbody></table></div><p class="table-note">As alterações são sincronizadas com o site pelo Realtime Database.</p></section></div>
+  </section>
+</main><script type="module" src="js/admin.js"></script></body></html>
